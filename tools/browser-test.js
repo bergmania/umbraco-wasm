@@ -9,7 +9,12 @@ async (page) => {
     anthropic.push(route.request().headers()['anthropic-dangerous-direct-browser-access'] ?? 'missing');
     return route.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*' }, contentType: 'application/json', body: JSON.stringify({ id: 'msg_1', type: 'message', role: 'assistant', model: 'claude-sonnet-5-6', content: [{ type: 'text', text: 'Hello from the mock model' }], stop_reason: 'end_turn', stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } }) });
   });
-  const ready = () => page.waitForFunction(() => !document.getElementById('frame').hidden, null, { timeout: 40000 });
+  // The first visit shows a button when Umbraco is ready.
+  const ready = async () => {
+    await page.waitForFunction(() => !document.getElementById('frame').hidden || !document.getElementById('start').hidden, null, { timeout: 40000 });
+    if (await page.locator('#open').isVisible()) await page.locator('#open').click();
+    await page.waitForFunction(() => !document.getElementById('frame').hidden);
+  };
   const frame = () => page.frames().find(f => f !== page.mainFrame());
   // Start without data from an earlier run.
   await page.goto('http://localhost:5180/__host/storage.js');

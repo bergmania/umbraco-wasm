@@ -4,17 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Umbraco in WebAssembly</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; height: 100vh; display: flex; flex-direction: column; font: 15px Lato, system-ui, sans-serif; color: #1b264f; background: #fff0ea; }
-    #status { position: fixed; right: 1rem; bottom: 1rem; padding: .75rem 1rem; border-radius: 4px; background: #1b264f; color: #fff; }
-    iframe { flex: 1; border: 0; background: #fff; }
-    #splash { flex: 1; display: grid; place-content: center; text-align: center; }
-    [hidden] { display: none !important; }
-  </style>
+  <link rel="preload" href="/umbraco/website/fonts/lato/LatoLatin-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shell.css">
 </head>
 <body>
-  <div id="splash"><h1>Starting Umbraco</h1><p id="message">Preparing</p></div>
+  <main id="splash">
+    <img class="logo" src="/umbraco/backoffice/assets/umbraco-logo.svg" alt="Umbraco" width="164" height="45">
+    <div class="intro">
+      <h1>Your own Umbraco, right in your browser</h1>
+      <p class="lead">There's no Umbraco server behind this page. The whole CMS is loading into this tab, and it runs on your device. The first visit downloads about 80 MB.</p>
+      <div id="progress" role="progressbar" aria-label="Loading Umbraco" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+      <p id="message" aria-live="polite">Getting ready</p>
+      <div id="start" hidden><button id="open" type="button">Open Umbraco</button><span id="countdown"></span></div>
+      <button id="retry" type="button" hidden>Try again</button>
+    </div>
+    <div class="browser" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span></span></div>
+      <ol>
+        <li data-step="runtime"><b>.NET</b><span>Runs the code</span></li>
+        <li data-step="files"><b>Your site</b><span>Database, media and templates</span></li>
+        <li data-step="umbraco"><b>Umbraco 17</b><span>Backoffice and website</span></li>
+      </ol>
+    </div>
+    <ul class="facts">
+      <li><h2>It's your sandbox</h2><p>You get your own copy. Other visitors can't see it, and you can't break anything for them.</p></li>
+      <li><h2>Your changes stay here</h2><p>They're saved in this browser and are here when you come back. Clear the site data, and they're gone.</p></li>
+      <li><h2>Start over anytime</h2><p>Select "Start over" on the login page to get a fresh copy.</p></li>
+    </ul>
+    <p class="phone">You can open the website on a phone, but the backoffice works best on a computer.</p>
+  </main>
   <iframe id="frame" title="Umbraco" hidden></iframe>
   <div id="status" role="alert" hidden></div>
   <script type="module" src="shell.js"></script>

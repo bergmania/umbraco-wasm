@@ -1,0 +1,56 @@
+@font-face { font-family: Lato; src: url(/umbraco/website/fonts/lato/LatoLatin-Regular.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Lato; font-weight: 700 900; src: url(/umbraco/website/fonts/lato/LatoLatin-Black.woff2) format('woff2'); font-display: swap; }
+:root { --blue: #283a97; --dark: #1b264f; --pink: #f5c1bc; --cream: #fff0ea; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; font: 17px/1.5 Lato, system-ui, sans-serif; color: var(--cream); background: var(--blue); }
+[hidden] { display: none !important; }
+iframe { flex: 1; border: 0; background: #fff; }
+#status { position: fixed; right: 1rem; bottom: 1rem; padding: .75rem 1rem; border-radius: 4px; background: var(--dark); color: #fff; }
+
+#splash { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: clamp(2rem, 6vw, 6rem); }
+#splash > * { margin-inline: max(5vw, 20px) 0; }
+#splash h1 { margin: 0 0 1rem; max-width: 13ch; font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.05; font-weight: 900; text-wrap: balance; color: #fff; }
+.logo { grid-column: 1 / -1; margin-block: clamp(20px, 4vh, 40px) 0 !important; filter: brightness(0) invert(1); }
+.intro { align-self: center; padding-block: clamp(28px, 6vh, 72px); }
+.lead { margin: 0 0 2rem; max-width: 46ch; font-size: 1.15rem; }
+
+#progress { height: 10px; max-width: 460px; border-radius: 5px; background: var(--dark); overflow: hidden; }
+#progress span { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--pink); transition: width .3s ease-out; }
+#message { margin: .75rem 0 0; min-height: 1.5em; max-width: 46ch; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#start { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1.25rem; font-variant-numeric: tabular-nums; }
+#retry { margin-top: 1.25rem; }
+#retry, #open { min-height: 44px; padding: 0 1.75rem; border: 0; border-radius: 22px; font: inherit; font-weight: 700; color: var(--dark); background: var(--pink); cursor: pointer; }
+#retry:focus-visible, #open:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* A browser window that fills up as the parts arrive. */
+#splash .browser { align-self: center; margin-inline: 0 max(5vw, 20px); border-radius: 12px; overflow: hidden; color: var(--dark); background: var(--cream); box-shadow: 14px 14px 0 var(--dark); }
+.bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; background: var(--pink); }
+.bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--blue); }
+.bar span { flex: 1; height: 20px; margin-left: 8px; border-radius: 10px; background: var(--cream); }
+.browser ol { display: flex; flex-direction: column-reverse; gap: 10px; margin: 0; padding: clamp(16px, 2.4vw, 28px); list-style: none; }
+.browser li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding: clamp(14px, 2.6vh, 24px) 20px; border: 2px dashed #b9a9b5; border-radius: 6px; color: #6a6480; }
+.browser b { font-size: 1.25rem; font-weight: 900; }
+.browser li.active { border: 2px solid var(--blue); color: var(--blue); }
+.browser li.done { border: 2px solid var(--blue); color: #fff; background: var(--blue); }
+
+.facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem clamp(1.5rem, 4vw, 4rem); margin: 0 !important; padding: clamp(24px, 4vh, 40px) max(5vw, 20px); list-style: none; color: var(--dark); background: var(--pink); }
+.facts h2 { margin: 0 0 .25rem; font-size: 1.15rem; font-weight: 900; }
+.facts p { margin: 0; max-width: 42ch; font-size: 1rem; }
+.phone { display: none; }
+
+#splash.failed :is(#progress, .browser) { display: none; }
+#splash.failed .intro { grid-column: 1 / -1; }
+#splash.failed h1 { max-width: none; }
+
+@media (max-width: 760px) {
+  #splash { display: block; }
+  #splash > .intro, #splash > .browser, #splash > .logo { margin-inline: 20px; }
+  #splash h1 { max-width: none; }
+  .intro { padding-block: 28px; }
+  .lead { margin-bottom: 1.5rem; }
+  .browser { margin-bottom: 40px; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .phone { display: block; margin: 0 !important; padding: 0 20px 28px; font-size: 1rem; color: var(--dark); background: var(--pink); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

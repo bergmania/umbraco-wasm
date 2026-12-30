@@ -12,6 +12,7 @@ async (page) => {
         await p.frames().find(x => x !== p.mainFrame()).evaluate(() => { for (let n = 0; n < 40; n++) fetch('/about/?n=' + n).catch(() => {}); });
         await p.reload();
       }
+      if (i === 0) await p.locator('#open').click({ timeout: 25000 });
       await p.waitForFunction(() => !document.getElementById('frame').hidden, null, { timeout: 25000 });
       const seen = await f.locator('#demo-login').waitFor({ timeout: 6000 }).then(() => 'login', () => 'BLANK');
       out.push([seen, await log()]);

@@ -7,6 +7,40 @@ function sendPort() {
   navigator.serviceWorker.controller.postMessage({ type: 'port' }, [channel.port2]);
 }
 
+// How far each step brings the bar, in percent. Only the download can be counted. The last step moves slowly toward
+// its end while Umbraco starts.
+const STEPS = { runtime: [0, 60], files: [60, 70], umbraco: [70, 97] };
+
+function showProgress({ step, message, loaded, total }) {
+  const [from, to] = STEPS[step], bar = $('progress'), fill = bar.firstElementChild;
+  const percent = total ? from + (to - from) * loaded / total : step === 'umbraco' ? to : from;
+  if (step === 'umbraco') fill.style.transition = 'width 9s cubic-bezier(.1, .6, .4, 1)';
+  // More files can be added to the total along the way. The bar never moves back.
+  if (percent > Number(bar.ariaValueNow)) { bar.ariaValueNow = String(Math.round(percent)); fill.style.width = `${percent}%`; }
+  if (message) $('message').textContent = message;
+  const names = Object.keys(STEPS);
+  for (const item of document.querySelectorAll('[data-step]')) {
+    const distance = names.indexOf(item.dataset.step) - names.indexOf(step);
+    item.className = distance < 0 ? 'done' : distance === 0 ? 'active' : '';
+  }
+}
+
+// The first visit leaves time to read the page. It opens by itself after half a minute.
+async function firstVisit() {
+  $('progress').firstElementChild.style.transition = '';
+  $('progress').ariaValueNow = '100';
+  $('progress').firstElementChild.style.width = '100%';
+  for (const item of document.querySelectorAll('[data-step]')) item.className = 'done';
+  $('message').textContent = 'Umbraco is ready.';
+  $('start').hidden = false;
+  $('open').focus({ preventScroll: true });
+  const opened = new Promise(resolve => { $('open').onclick = () => resolve(true); });
+  for (let seconds = 30; seconds > 0; seconds--) {
+    $('countdown').textContent = `Opens by itself in ${seconds} ${seconds === 1 ? 'second' : 'seconds'}`;
+    if (await Promise.race([opened, new Promise(resolve => setTimeout(resolve, 1000))])) return;
+  }
+}
+
 function go(path) { $('frame').src = path; }
 
 // After an update, the old service worker is replaced once its last requests have ended, and sendPort ends them.
@@ -18,8 +52,8 @@ async function serviceWorkerSettled() {
 }
 
 async function onHost({ data }) {
-  if ((data.type === 'progress' && !data.message.startsWith('Downloading')) || data.type === 'ready') console.info(`[host] ${data.elapsed} ms: ${data.message ?? 'Ready'}`);
-  if (data.type === 'progress') $('message').textContent = data.message;
+  if ((data.type === 'progress' && !data.total) || data.type === 'ready') console.info(`[host] ${data.elapsed} ms: ${data.message ?? 'Ready'}`);
+  if (data.type === 'progress') showProgress(data);
   if (data.type === 'saved') $('status').hidden = true;
   if (data.type === 'save-failed') {
     $('status').textContent = `Your changes are not saved: ${data.message}`;
@@ -27,6 +61,9 @@ async function onHost({ data }) {
   }
   if (data.type === 'reset-done') location.href = '/__host/';
   if (data.type === 'failed') {
+    $('splash').classList.add('failed');
+    $('splash').querySelector('.lead').hidden = true;
+    $('retry').hidden = false;
     $('splash').querySelector('h1').textContent = 'Umbraco did not start';
     $('message').textContent = data.message;
   }
@@ -34,6 +71,7 @@ async function onHost({ data }) {
     ready = true;
     sendPort();
     await Promise.race([serviceWorkerSettled(), new Promise(resolve => setTimeout(resolve, 10000))]);
+    if (!data.restored) await firstVisit();
     $('splash').hidden = true;
     $('frame').hidden = false;
     // Only follow addresses on this site. Compare the parsed address, because that is what the browser opens.
@@ -42,6 +80,8 @@ async function onHost({ data }) {
     go(address?.origin === location.origin ? address.href : '/umbraco');
   }
 }
+
+$('retry').onclick = () => location.reload();
 
 // The login page has a "Start over" button.
 window.addEventListener('message', ({ data, origin, source }) => {

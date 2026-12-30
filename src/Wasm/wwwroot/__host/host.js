@@ -121,19 +121,19 @@ async function download(url) {
 
 let timer;
 async function start() {
-  report('progress', { message: 'Loading the .NET runtime' });
+  report('progress', { step: 'runtime', message: 'Loading .NET into your browser' });
   const { getAssemblyExports, setModuleImports, runMain } = await dotnet.withModuleConfig({
-    onDownloadResourceProgress: (loaded, total) => report('progress', { message: `Downloading assemblies ${loaded}/${total}` }),
+    onDownloadResourceProgress: (loaded, total) => report('progress', { step: 'runtime', loaded, total }),
   }).create();
   setModuleImports('bridge', imports);
   await runMain();
   bridge = (await getAssemblyExports('UmbracoWasm.dll')).UmbracoWasm.Bridge;
 
-  report('progress', { message: 'Restoring files' });
   db = await storage.open();
   const stored = await storage.load(db);
   jar = new CookieJar(stored.cookies);
   const restored = stored.files.length > 0;
+  report('progress', { step: 'files', message: restored ? 'Bringing back your site' : 'Setting up your own copy of the site' });
   const seed = JSON.parse(new TextDecoder().decode(await download('/__host/vfs.json')));
   // Compiled templates belong to the build, so a returning visitor needs the new ones after an update.
   await Promise.all(seed.filter(file => !restored || !isPersisted(ROOT + file) || file.includes('/InMemoryAuto/Views/')).map(async file => {
@@ -141,7 +141,7 @@ async function start() {
   }));
   for (const [path, content] of stored.files) bridge.WriteFile(path, content);
 
-  report('progress', { message: 'Starting Umbraco' });
+  report('progress', { step: 'umbraco', message: 'Starting Umbraco. This takes a few seconds.' });
   await bridge.StartAsync(self.location.origin);
   await persist();
   timer = setInterval(persist, SAVE_INTERVAL);
