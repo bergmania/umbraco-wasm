@@ -18,8 +18,9 @@ self.addEventListener('message', event => {
   if (event.data?.type === 'leaving' && event.source.id === portOwner && Date.now() - shellLoadedAt > 1000) leavingAt = Date.now();
   if (event.data?.type !== 'port') return;
   leavingAt = 0;
-  // Requests sent to a shell that is gone would never be answered.
-  failPending();
+  // Requests sent to a shell that is gone would never be answered. The same shell still answers on its old port,
+  // and it sends a port for every request that was waiting for one.
+  if (event.source.id !== portOwner) failPending();
   port = event.ports[0];
   portOwner = event.source.id;
   port.onmessage = onHostMessage;

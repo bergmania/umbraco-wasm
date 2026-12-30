@@ -13,7 +13,7 @@ async (page) => {
   const frame = () => page.frames().find(f => f !== page.mainFrame());
   // Start without data from an earlier run.
   await page.goto('http://localhost:5180/__host/storage.js');
-  await page.evaluate(async () => { for (const { name } of await indexedDB.databases()) await new Promise(done => { const r = indexedDB.deleteDatabase(name); r.onsuccess = r.onerror = done; }); });
+  await page.evaluate(async () => { for (const { name } of await indexedDB.databases()) await new Promise((done, fail) => { const r = indexedDB.deleteDatabase(name); r.onsuccess = r.onerror = done; setTimeout(fail, 10000, new Error('Another tab uses the database. Close the browser and try again.')); }); });
   // An unknown address on the first visit opens Umbraco too.
   await page.goto('http://localhost:5180/umbraco'); await page.waitForURL('**/__host/**'); await ready();
   const f = page.frameLocator('#frame');
@@ -86,7 +86,7 @@ async (page) => {
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('ServiceWorker.enable'); await cdp.send('ServiceWorker.stopAllWorkers');
   await page.waitForTimeout(500);
-  result.afterWorkerStop = await frame().evaluate(async () => (await fetch('/umbraco/management/api/v1/server/status')).status);
+  result.afterWorkerStop = await frame().evaluate(() => Promise.all(Array.from({ length: 6 }, () => fetch('/umbraco/management/api/v1/server/status').then(r => r.status, () => 'failed'))));
 
   // Typing an address in the tab that runs Umbraco opens it inside a new shell.
   await page.goto('http://localhost:5180/about/'); await ready();
