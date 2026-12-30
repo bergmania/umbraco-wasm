@@ -92,6 +92,8 @@ With no server running:
 
 `tools/browser-test.js` is a Playwright snippet for the full journey in a real browser. It needs `tools/serve.mjs` and `tools/lib/mock-model.mjs`.
 
+`tools/update-test.js` is another one. It checks that Umbraco still opens for a returning visitor after you publish a new build. It needs `tools/serve.mjs` and `tools/lib/update-server.mjs`.
+
 ## Limits
 
 - One tab at a time can run the host.
