@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # Full build: site, patches, WebAssembly host and the static output in artifacts/dist.
 set -e
 cd "$(dirname "$0")"; . ./env.sh

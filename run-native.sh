@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # Runs the native reference site. The first boot creates the databases and installs the Clean starter kit.
 cd "$(dirname "$0")"; . ./env.sh
 g(){ python3 -c "import json;print(json.load(open('seed/demo-login.json'))['$1'])"; }

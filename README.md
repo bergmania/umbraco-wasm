@@ -8,7 +8,7 @@ This is an experiment, not an official Umbraco product.
 
 Visitors to a hosted copy need none of this. The scripts turn the source into the static files in `artifacts/dist`.
 
-You need macOS with zsh, Python 3, rsync and Node 22 or later. It has only been tested on an Apple silicon Mac.
+You need macOS or Linux with Python 3, rsync, cpio and Node 22 or later. It's developed on an Apple silicon Mac, and GitHub Actions builds it on Ubuntu.
 
 ```bash
 ./setup.sh

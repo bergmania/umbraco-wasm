@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # Collects the runtime, static assets and the server's virtual file system in artifacts/dist.
 set -e
 cd "$(dirname "$0")/.."

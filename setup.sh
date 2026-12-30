@@ -1,4 +1,4 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # Installs the .NET SDK and the WebAssembly tools in .tools/dotnet. Your own .NET installation is not changed.
 set -e
 cd "$(dirname "$0")"; mkdir -p .tools
