@@ -21,7 +21,6 @@
     <PackageReference Include="Umbraco.AI.Alibaba" Version="17.0.6" />
     <PackageReference Include="Umbraco.AI.Amazon" Version="17.1.5" />
     <PackageReference Include="Umbraco.AI.Anthropic" Version="17.2.0" />
-    <PackageReference Include="Umbraco.AI.Cloudflare" Version="17.1.0" />
     <PackageReference Include="Umbraco.AI.DeepSeek" Version="17.0.9" />
     <PackageReference Include="Umbraco.AI.FireworksAI" Version="17.0.9" />
     <PackageReference Include="Umbraco.AI.Google" Version="17.1.0" />
@@ -32,8 +31,6 @@
     <PackageReference Include="Umbraco.AI.OpenAI" Version="17.4.0" />
     <PackageReference Include="Umbraco.AI.OpenRouter" Version="17.0.6" />
     <PackageReference Include="Umbraco.AI.TogetherAI" Version="17.0.9" />
-    <PackageReference Include="Umbraco.AI.TypeSafe" Version="17.1.0" />
-    <PackageReference Include="Umbraco.AI.ZAI" Version="17.0.6" />
     <!-- Runs the model that is built into Chrome. -->
     <PackageReference Include="Umbraco.Community.AI.BrowserProvider" Version="1.0.0" />
     <PackageReference Include="Clean" Version="7.0.8" />

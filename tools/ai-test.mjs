@@ -22,7 +22,6 @@ const providers = {
   alibaba: key,
   amazon: { region: 'us-east-1', accessKeyId: 'test-key', secretAccessKey: 'test-secret' },
   anthropic: key,
-  cloudflare: { accountId: 'test', apiToken: 'test-key' },
   deepseek: key,
   'fireworks-ai': key,
   google: key,
@@ -33,11 +32,10 @@ const providers = {
   openai: key,
   openrouter: key,
   togetherai: key,
-  zai: key,
 };
 const list = parse(check('providers', await call('GET', `${base}/providers`, auth)));
 const installed = (list.items ?? list).map(p => p.id);
-const missing = [...Object.keys(providers), 'typesafe', 'browser-ai'].filter(id => !installed.includes(id));
+const missing = [...Object.keys(providers), 'browser-ai'].filter(id => !installed.includes(id));
 expect('every provider is installed', missing.length === 0, missing.join());
 
 for (const [providerId, settings] of Object.entries(providers)) {

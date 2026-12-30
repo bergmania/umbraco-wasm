@@ -54,11 +54,11 @@ Some calls can't be reached that way, so `tools/Patch` rewrites them in eight as
 
 ## AI
 
-Every Umbraco.AI package for Umbraco 17 is installed, except the Deploy ones, which need Umbraco Deploy: prompts, agents, Copilot, search, Automate and 16 providers.
+The Umbraco.AI packages for Umbraco 17 are installed: prompts, agents, Copilot, search, Automate and 13 providers. Left out are the Deploy packages, which need Umbraco Deploy, and the Cloudflare, Z.AI and TypeSafe providers, whose services don't accept calls from a browser.
 
 You can try it without an API key. [Umbraco.Community.AI.BrowserProvider](https://github.com/filipbech/Umbraco.Community.AI.BrowserProvider) by Filip Bech uses Gemini Nano, the model that is built into Chrome 148 and later on a computer. The seed has a connection, a default profile, an agent for Copilot and an "Improve text" prompt that use it. The "Browser model" tab in the AI section shows whether your computer can run the model, and downloads it. `src/Wasm/wwwroot/App_Plugins/BrowserModel` contains that tab and a fix for system prompts, which version 1.0.0 of the provider sends in an option that Chrome now ignores.
 
-The other providers need your own key. Cloudflare, Z.AI and TypeSafe don't accept calls from a browser, so they only work through a proxy that you set as the endpoint.
+The other providers need your own key.
 
 ## Templates and models
 
