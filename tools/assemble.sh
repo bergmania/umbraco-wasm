@@ -24,7 +24,7 @@ ls $D/_framework | shasum -a 256 | cut -d' ' -f1 > $V/build-id.txt
 if [ -d artifacts/compiled-views ]; then rsync -a artifacts/compiled-views/ $V/umbraco/Data/TEMP/InMemoryAuto/Views/; fi
 cp seed/data/*.db $V/umbraco/Data/
 (cd artifacts/site/wwwroot && find . -name umbraco-package.json | cpio -pdmu --quiet "$OLDPWD/$V/wwwroot")
-mkdir -p $V/wwwroot/App_Plugins/DemoLogin && cp src/Wasm/wwwroot/App_Plugins/DemoLogin/umbraco-package.json $V/wwwroot/App_Plugins/DemoLogin/
+(cd src/Wasm/wwwroot && find App_Plugins -name umbraco-package.json | cpio -pdmu --quiet "$OLDPWD/$V/wwwroot")
 # The demo login is shown on the login page. Everyone who gets the build can read it, so never reuse this password.
 python3 -c 'import json;a=json.load(open("seed/demo-login.json"));print(json.dumps({k:a[k] for k in ("email","password")}))' > $D/App_Plugins/DemoLogin/credentials.json
 # The server reads the login and backoffice logos from its web root.

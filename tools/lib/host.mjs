@@ -33,7 +33,8 @@ const { dotnet } = await import(pathToFileURL(path.join(dist, '_framework/dotnet
   await runMain();
   const { UmbracoWasm: { Bridge } } = await getAssemblyExports('UmbracoWasm.dll');
   bridge = Bridge;
-  for (const f of JSON.parse(await readFile(`${dist}/__host/vfs.json`))) Bridge.WriteFile(`/app/${f}`, new Uint8Array(await readFile(`${dist}/__host/vfs/${f}`)));
+  // OLD_DATABASE starts the host the way a returning visitor does: with a database from an earlier build.
+  for (const f of JSON.parse(await readFile(`${dist}/__host/vfs.json`))) Bridge.WriteFile(`/app/${f}`, new Uint8Array(await readFile(process.env.OLD_DATABASE && f.endsWith('/Umbraco.sqlite.db') ? process.env.OLD_DATABASE : `${dist}/__host/vfs/${f}`)));
   setTimeout(() => { console.log('TIMEOUT'); process.exit(2); }, 58000);
   await Bridge.StartAsync(origin);
   call = (method, url, { json, form, headers = {} } = {}) => new Promise(resolve => {

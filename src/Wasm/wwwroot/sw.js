@@ -68,8 +68,8 @@ async function isStatic(path) {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  // A new shell is loading, so nobody is leaving anymore.
-  if (url.pathname === SHELL && event.request.mode === 'navigate') { leavingAt = 0; shellLoadedAt = Date.now(); }
+  // A new shell is loading, so nobody is leaving anymore. It can come from a newer build with other static files.
+  if (url.pathname === SHELL && event.request.mode === 'navigate') { leavingAt = 0; shellLoadedAt = Date.now(); staticFiles = null; }
   if (url.pathname.startsWith(SHELL) || url.pathname.startsWith('/_framework/') || url.pathname === '/sw.js') return;
   event.respondWith(handle(event.request, url));
 });

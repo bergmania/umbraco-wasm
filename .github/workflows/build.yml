@@ -30,7 +30,7 @@ jobs:
       - name: Test
         run: |
           failed=0
-          for test in content automate ai template clean; do
+          for test in content automate ai template clean upgrade; do
             echo "::group::$test"
             node "tools/$test-test.mjs" || failed=1
             echo "::endgroup::"

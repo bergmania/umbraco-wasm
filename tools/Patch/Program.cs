@@ -26,6 +26,10 @@ Patch("Examine.Lucene.dll", module =>
 Patch("Anthropic.dll", module =>
     Redirect(module, OpCodes.Callvirt, "System.Net.Http.HttpClientHandler", "set_AutomaticDecompression", Shim("HttpHandlers", "IgnoreAutomaticDecompression")));
 
+// The Mistral and AWS SDKs build their HTTP client on sockets.
+Patch("Mistral.SDK.dll", module => ReplaceBody(module, "MistralClient", "SetupClient", Shim("HttpHandlers", "CreateClient")));
+Patch("AWSSDK.Core.dll", module => ReplaceBody(module, "HttpRequestMessageFactory", "CreateManagedHttpClient", Shim("HttpHandlers", "CreateBufferedClient")));
+
 // Runtime compilation expects DLL files, threads and a file watcher.
 Patch("Umbraco.Cms.DevelopmentMode.Backoffice.dll", module =>
 {

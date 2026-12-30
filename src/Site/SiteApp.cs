@@ -1,3 +1,5 @@
+using Umbraco.Community.AI.BrowserProvider;
+
 namespace Site;
 
 /// <summary>Builds the Umbraco application. Shared by the native host and the WebAssembly host.</summary>
@@ -8,6 +10,7 @@ public static class SiteApp
         IUmbracoBuilder umbraco = builder.CreateUmbracoBuilder();
         beforeBackOffice?.Invoke(umbraco);
         umbraco.AddBackOffice().AddWebsite().AddComposers();
+        umbraco.Services.AddBrowserAI();
         afterComposers?.Invoke(umbraco);
         umbraco.Build();
 

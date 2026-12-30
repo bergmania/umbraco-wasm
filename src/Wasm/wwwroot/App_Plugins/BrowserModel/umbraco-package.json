@@ -1,0 +1,21 @@
+{
+  "name": "Browser Model",
+  "version": "1.0.0",
+  "extensions": [
+    {
+      "type": "backofficeEntryPoint",
+      "alias": "Demo.BrowserModel.EntryPoint",
+      "name": "Browser Model Entry Point",
+      "js": "/App_Plugins/BrowserModel/entry-point.js"
+    },
+    {
+      "type": "dashboard",
+      "alias": "Demo.BrowserModel.Dashboard",
+      "name": "Browser Model Dashboard",
+      "element": "/App_Plugins/BrowserModel/dashboard.js",
+      "weight": 5,
+      "meta": { "label": "Browser model", "pathname": "browser-model" },
+      "conditions": [{ "alias": "Umb.Condition.SectionAlias", "match": "ai" }]
+    }
+  ]
+}

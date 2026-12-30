@@ -11,9 +11,31 @@
     <PackageReference Include="Umbraco.Cms.DevelopmentMode.Backoffice" Version="17.9.0" />
     <PackageReference Include="Umbraco.Automate" Version="17.6.1" />
     <PackageReference Include="Umbraco.AI" Version="17.11.0" />
-    <PackageReference Include="Umbraco.AI.OpenAI" Version="17.4.0" />
-    <PackageReference Include="Umbraco.AI.Anthropic" Version="17.2.0" />
+    <PackageReference Include="Umbraco.AI.Prompt" Version="17.6.0" />
+    <PackageReference Include="Umbraco.AI.Agent" Version="17.6.0" />
+    <PackageReference Include="Umbraco.AI.Agent.Copilot" Version="17.2.5" />
+    <PackageReference Include="Umbraco.AI.Agent.Copilot.Workspace" Version="17.5.0" />
+    <PackageReference Include="Umbraco.AI.Search" Version="17.1.2" />
     <PackageReference Include="Umbraco.AI.Automate" Version="17.4.0" />
+    <!-- AI providers. -->
+    <PackageReference Include="Umbraco.AI.Alibaba" Version="17.0.6" />
+    <PackageReference Include="Umbraco.AI.Amazon" Version="17.1.5" />
+    <PackageReference Include="Umbraco.AI.Anthropic" Version="17.2.0" />
+    <PackageReference Include="Umbraco.AI.Cloudflare" Version="17.1.0" />
+    <PackageReference Include="Umbraco.AI.DeepSeek" Version="17.0.9" />
+    <PackageReference Include="Umbraco.AI.FireworksAI" Version="17.0.9" />
+    <PackageReference Include="Umbraco.AI.Google" Version="17.1.0" />
+    <PackageReference Include="Umbraco.AI.HuggingFace" Version="17.0.9" />
+    <PackageReference Include="Umbraco.AI.MicrosoftFoundry" Version="17.0.10" />
+    <PackageReference Include="Umbraco.AI.Mistral" Version="17.0.8" />
+    <PackageReference Include="Umbraco.AI.Moonshot" Version="17.0.6" />
+    <PackageReference Include="Umbraco.AI.OpenAI" Version="17.4.0" />
+    <PackageReference Include="Umbraco.AI.OpenRouter" Version="17.0.6" />
+    <PackageReference Include="Umbraco.AI.TogetherAI" Version="17.0.9" />
+    <PackageReference Include="Umbraco.AI.TypeSafe" Version="17.1.0" />
+    <PackageReference Include="Umbraco.AI.ZAI" Version="17.0.6" />
+    <!-- Runs the model that is built into Chrome. -->
+    <PackageReference Include="Umbraco.Community.AI.BrowserProvider" Version="1.0.0" />
     <PackageReference Include="Clean" Version="7.0.8" />
   </ItemGroup>
 </Project>

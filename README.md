@@ -50,7 +50,15 @@ Umbraco's packages are the ones from NuGet. Services the browser can't support a
 | Search index storage | No threads or file locks | In-memory Lucene, rebuilt at startup |
 | Temporary uploads | Umbraco blocks on async file reads | In-memory repository |
 
-Some calls can't be reached that way, so `tools/Patch` rewrites them in six assemblies at build time: an unused RSA key (Umbraco), a threaded merge scheduler (Examine), a decompression setting (Anthropic SDK), and the compiler references, threading, file watcher and compiled template cache (Umbraco's development mode package and Razor runtime compilation). It also removes the second copy of Clean's images from `Clean.dll`. The build fails if a package update moves one of them.
+Some calls can't be reached that way, so `tools/Patch` rewrites them in eight assemblies at build time: an unused RSA key (Umbraco), a threaded merge scheduler (Examine), a decompression setting (Anthropic SDK), HTTP clients built on sockets (Mistral and AWS SDKs), and the compiler references, threading, file watcher and compiled template cache (Umbraco's development mode package and Razor runtime compilation). It also removes the second copy of Clean's images from `Clean.dll`. The build fails if a package update moves one of them.
+
+## AI
+
+Every Umbraco.AI package for Umbraco 17 is installed, except the Deploy ones, which need Umbraco Deploy: prompts, agents, Copilot, search, Automate and 16 providers.
+
+You can try it without an API key. [Umbraco.Community.AI.BrowserProvider](https://github.com/filipbech/Umbraco.Community.AI.BrowserProvider) by Filip Bech uses Gemini Nano, the model that is built into Chrome 148 and later on a computer. The seed has a connection, a default profile, an agent for Copilot and an "Improve text" prompt that use it. The "Browser model" tab in the AI section shows whether your computer can run the model, and downloads it. `src/Wasm/wwwroot/App_Plugins/BrowserModel` contains that tab and a fix for system prompts, which version 1.0.0 of the provider sends in an option that Chrome now ignores.
+
+The other providers need your own key. Cloudflare, Z.AI and TypeSafe don't accept calls from a browser, so they only work through a proxy that you set as the endpoint.
 
 ## Templates and models
 
@@ -60,7 +68,7 @@ Compiled templates are cached in `umbraco/Data/TEMP/InMemoryAuto/Views` and save
 
 ## Refresh the seed
 
-The seed in `seed/` (databases, media and generated models) comes from the native site. Start it with `./run-native.sh`, change it, stop it, and copy the files from `src/Site/umbraco/Data` and `src/Site/wwwroot/media`. `all.dll.path` must point to the path under `/app`.
+The seed in `seed/` (databases, media and generated models) comes from the native site. Start it with `./run-native.sh`, change it and stop it. `tools/refresh-seed.sh` copies the main database without logins and the name of your computer. Copy `Automate.sqlite.db` from `src/Site/umbraco/Data` and the files in `src/Site/wwwroot/media` yourself. `all.dll.path` must point to the path under `/app`.
 
 ## Hosting
 
@@ -80,6 +88,7 @@ With no server running:
 - `node tools/ai-test.mjs`
 - `node tools/template-test.mjs`
 - `node tools/clean-test.mjs`
+- `node tools/upgrade-test.mjs`
 
 `tools/browser-test.js` is a Playwright snippet for the full journey in a real browser. It needs `tools/serve.mjs` and `tools/lib/mock-model.mjs`.
 
@@ -88,7 +97,9 @@ With no server running:
 - One tab at a time can run the host.
 - A change made less than about two seconds before you close the tab can be lost.
 - API keys are stored in this browser's IndexedDB. The encryption key sits next to them, so treat them as readable by anyone with access to the browser profile.
-- AI calls go straight from the browser to the provider. The provider must allow that (CORS).
+- AI calls go straight from the browser to the provider. The provider must allow that (CORS). The tests use a mock, not the real services.
+- Gemini Nano can't use tools, so agents can only chat with it. Chrome lists English, German, French, Spanish and Japanese as supported.
+- AI Search is installed but not set up. It needs a profile for embeddings, which Gemini Nano doesn't offer.
 - Email and calls to servers without CORS don't work.
 - The news dashboard is empty and the telemetry job is removed. The browser test sees no outside calls except to the AI provider. Clean's fonts and scripts are local copies in `src/Site/wwwroot/assets/vendor`. The Packages section embeds the Umbraco Marketplace, so opening it contacts umbraco.com.
 - The first template edit after a start takes about five seconds, because the compiler has to warm up. Later edits take about half a second. Changing a document type recompiles all templates, so the next page view can take about five seconds too.

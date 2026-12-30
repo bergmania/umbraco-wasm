@@ -12,10 +12,12 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Site;
 using Umbraco.Cms.Api.Management.Services.NewsDashboard;
+using Umbraco.Cms.Core;
 using Umbraco.Cms.Core.DependencyInjection;
 using Umbraco.Cms.Core.Factories;
 using Umbraco.Cms.Core.Persistence.Repositories;
 using Umbraco.Cms.Core.Runtime;
+using Umbraco.Cms.Core.Services;
 using Umbraco.Cms.Infrastructure.BackgroundJobs.Jobs;
 using Umbraco.Cms.Infrastructure.Examine;
 using WorkflowCore.Interface;
@@ -53,11 +55,29 @@ public static class WasmHost
 
         WebApplication app = await SiteApp.BuildAsync(builder, afterComposers: umbraco => Replace(umbraco, origin));
         await app.StartAsync();
+        await UpgradeFinishedAsync(app.Services.GetRequiredService<IRuntimeState>());
 
         // The search indexes live in memory. Umbraco waits a minute before it rebuilds them, so do it now.
         await app.Services.GetRequiredService<IIndexRebuilder>()
             .RebuildIndexesAsync(onlyEmptyIndexes: false, TimeSpan.Zero, useBackgroundThread: false);
         return app;
+    }
+
+    /// <summary>
+    /// Waits for package migrations. Umbraco runs them in the background when a returning visitor's database is older
+    /// than the build, and indexes filled before they finish stay empty.
+    /// </summary>
+    private static async Task UpgradeFinishedAsync(IRuntimeState state)
+    {
+        while (state.Level != RuntimeLevel.Run)
+        {
+            if (state.Level == RuntimeLevel.BootFailed)
+            {
+                throw new InvalidOperationException("Umbraco could not start.", state.BootFailedException);
+            }
+
+            await Task.Delay(50);
+        }
     }
 
     private static void Replace(IUmbracoBuilder umbraco, Uri origin)
