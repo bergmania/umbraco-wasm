@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>UmbracoWasm</AssemblyName>
+    <RootNamespace>UmbracoWasm</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <WasmBuildNative>true</WasmBuildNative>
+    <PublishTrimmed>false</PublishTrimmed>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <WasmIncludeFullIcuData>true</WasmIncludeFullIcuData>
+    <CompressionEnabled>false</CompressionEnabled>
+    <NoWarn>$(NoWarn);WASM0001;MSB3277;CS1701;CS1702</NoWarn>
+    <Root>$(MSBuildThisFileDirectory)../../</Root>
+    <SiteDir>$(Root)artifacts/site/</SiteDir>
+    <PatchedDir>$(Root)artifacts/patched/</PatchedDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
+  </ItemGroup>
+  <!-- There is no ASP.NET Core runtime pack for browser-wasm, so reference the portable managed assemblies directly. -->
+  <Target Name="AddServerReferences" BeforeTargets="ResolveAssemblyReferences" DependsOnTargets="ResolveFrameworkReferences">
+    <ItemGroup>
+      <_Runtime Include="$(NetCoreTargetingPackRoot)/Microsoft.NETCore.App.Runtime.Mono.browser-wasm/*/runtimes/browser-wasm/lib/net10.0/*.dll" />
+      <_Patched Include="$(PatchedDir)*.dll" />
+      <_Site Include="$(SiteDir)*.dll" />
+      <_AspNet Include="$(NetCoreRoot)/shared/Microsoft.AspNetCore.App/$(BundledNETCoreAppPackageVersion)/*.dll" />
+      <_Site Remove="@(_Runtime)" MatchOnMetadata="Filename" />
+      <_Site Remove="@(_Patched)" MatchOnMetadata="Filename" />
+      <_AspNet Remove="@(_Runtime)" MatchOnMetadata="Filename" />
+      <_AspNet Remove="@(_Site)" MatchOnMetadata="Filename" />
+      <Reference Include="@(_Patched);@(_Site);@(_AspNet)" Private="true" />
+    </ItemGroup>
+    <Error Condition="'@(_AspNet)' == ''" Text="ASP.NET Core shared framework not found." />
+    <Error Condition="'@(_Runtime)' == ''" Text="browser-wasm runtime pack not found." />
+  </Target>
+</Project>

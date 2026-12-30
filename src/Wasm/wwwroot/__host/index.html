@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Umbraco in WebAssembly</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; height: 100vh; display: flex; flex-direction: column; font: 15px Lato, system-ui, sans-serif; color: #1b264f; background: #fff0ea; }
+    #status { position: fixed; right: 1rem; bottom: 1rem; padding: .75rem 1rem; border-radius: 4px; background: #1b264f; color: #fff; }
+    iframe { flex: 1; border: 0; background: #fff; }
+    #splash { flex: 1; display: grid; place-content: center; text-align: center; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="splash"><h1>Starting Umbraco</h1><p id="message">Preparing</p></div>
+  <iframe id="frame" title="Umbraco" hidden></iframe>
+  <div id="status" role="alert" hidden></div>
+  <script type="module" src="shell.js"></script>
+</body>
+</html>

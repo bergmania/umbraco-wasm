@@ -1,0 +1,13 @@
+{
+  "name": "Demo Login",
+  "version": "1.0.0",
+  "allowPublicAccess": true,
+  "extensions": [
+    {
+      "type": "appEntryPoint",
+      "alias": "Demo.Login.EntryPoint",
+      "name": "Demo Login Entry Point",
+      "js": "/App_Plugins/DemoLogin/demo-login.js"
+    }
+  ]
+}

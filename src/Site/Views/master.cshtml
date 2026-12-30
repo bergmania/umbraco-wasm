@@ -1,0 +1,36 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    @await Html.PartialAsync("~/Views/Partials/metaData.cshtml")
+    <!-- Font Awesome icons (free version)-->
+    <script defer src="/assets/vendor/fontawesome.js"></script>
+    <!-- Fonts - Using jsDelivr CDN with Subresource Integrity for security -->
+    <link rel="stylesheet" href="/assets/vendor/lora.css">
+    <link rel="stylesheet" href="/assets/vendor/open-sans.css">
+    <!-- Core theme CSS (includes Bootstrap)-->
+    <link href="/assets/css/styles.css" rel="stylesheet" asp-append-version="true" />
+    <link href="/assets/css/vs2015.css" rel="stylesheet" asp-append-version="true" />
+    <link href="/assets/css/highlightjs-copy.min.css" rel="stylesheet" asp-append-version="true" />
+    <link href="/assets/css/swiffy-slider.min.css" rel="stylesheet" asp-append-version="true" />
+</head>
+<body>
+    @await Html.CachedPartialAsync("~/Views/Partials/mainNavigation.cshtml", model: Model, cacheTimeout: TimeSpan.FromMinutes(60))
+    @RenderBody()
+    @await Html.CachedPartialAsync("~/Views/Partials/footer.cshtml", model: Model, cacheTimeout: TimeSpan.FromMinutes(60))
+
+    <!-- Bootstrap core JS-->
+    <script src="/assets/vendor/bootstrap.bundle.min.js"></script>
+    <!-- Core theme JS-->
+    <script src="/assets/js/scripts.js" asp-append-version="true"></script>
+    <script src="/assets/js/highlight.min.js" asp-append-version="true"></script>
+    <script src="/assets/js/highlightjs-copy.min.js" asp-append-version="true"></script>
+    <script src="/assets/js/initHighlight.js" asp-append-version="true"></script>
+    <script src="/assets/js/swiffy-slider.min.js" asp-append-version="true"></script>
+</body>
+</html>

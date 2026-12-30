@@ -1,0 +1,6 @@
+{
+  // Cloudflare Pages, static files only. Pages returns index.html for unknown addresses, because there is no 404.html.
+  "name": "umbraco-wasm",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "./artifacts/dist"
+}

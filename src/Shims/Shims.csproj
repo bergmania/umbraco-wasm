@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <!-- Same version as Examine 3.10.1 resolves in src/Site. -->
+    <Reference Include="Lucene.Net" HintPath="../../artifacts/site/Lucene.Net.dll" Private="false" />
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="../../artifacts/site/Microsoft.CodeAnalysis.dll" Private="false" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="../../artifacts/site/Microsoft.CodeAnalysis.CSharp.dll" Private="false" />
+  </ItemGroup>
+</Project>
